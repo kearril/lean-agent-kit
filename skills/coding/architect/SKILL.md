@@ -17,7 +17,7 @@ Before introducing a new module, abstraction, or dependency, check in order:
 4. **Already-installed dependency?** Use it. Never add a new dependency for a few lines of logic.
 5. **Otherwise:** design the minimal deep module that solves the real problem.
 
-**Never cut** in the name of simplicity: validation at trust boundaries, error handling that prevents data loss, security, accessibility, hardware/domain calibration, or anything the user explicitly asked for.
+**Never cut** in the name of simplicity: validation at trust boundaries, error handling that prevents data loss, security, accessibility, domain invariants, or anything the user explicitly asked for.
 
 ## 2. Deep-module principles
 
@@ -48,7 +48,7 @@ For any non-trivial change:
    - Each task has one obvious way to do it.
    - Callers need to know the least about internals (highest depth, leverage, and locality).
    - If workarounds keep repeating around an existing boundary, propose redesigning that boundary instead of patching on top.
-4. **Confirm before implementing**: present both sketches, key tradeoffs, and your recommendation. Wait for the user's go-ahead before editing code.
+4. **Confirm conditionally**: if the user already settled the design in this conversation and the shape is unambiguous, state the chosen boundary briefly and proceed; otherwise present both sketches, key tradeoffs, and your recommendation, and wait for confirmation before editing code.
 
 ## Going deeper
 

@@ -1,11 +1,13 @@
 ---
 name: debug
-description: Systematic diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose" or "debug this", or reports something broken, throwing, failing, or slow.
+description: 'Systematic diagnosis loop for hard bugs, elusive or flaky failures, performance regressions, and issues whose root cause is unclear. Use when the user says "diagnose" or "debug this", a first fix failed, or the root cause is not obvious from the stack trace.'
 ---
 
 # Debug
 
-A discipline for hard bugs. Skip phases only when explicitly justified.
+A discipline for hard bugs whose root cause is not immediately obvious.
+
+**Fast path:** if an existing stack trace or failing test already pinpoints an unmistakable, localized root cause (e.g. a typo, null dereference, or single wrong argument), skip Phases 2-4 — confirm the red signal, write/run the regression test, apply the minimal fix, and finish Phase 6 cleanup. For anything non-obvious, flaky, or previously misdiagnosed, follow all phases strictly.
 
 ## Redact
 
@@ -15,7 +17,7 @@ If the redacted output is not enough to diagnose the bug, say so and ask the use
 
 ## Phase 1: Build a feedback loop
 
-**This is the skill.** Everything else is mechanical. If you have a **tight** pass/fail signal for the bug (one that goes red on _this_ bug), you will find the cause; bisection, hypothesis-testing, and instrumentation all just consume it. If you don't have one, no amount of staring at code will save you.
+**This is the skill.** Everything else is mechanical. If you have a **tight** pass/fail signal for the bug (one that goes red on _this_ bug), you will find the cause; bisection, hypothesis-testing, and instrumentation all just consume it. If you do not have one, no amount of staring at code will save you.
 
 Spend disproportionate effort here. **Be aggressive. Be creative. Refuse to give up.**
 
@@ -39,14 +41,14 @@ Build the right feedback loop, and the bug is 90% fixed.
 Treat the loop as a product. Once you have _a_ loop, **tighten** it:
 
 - Can it be faster? (Cache setup, skip unrelated init, narrow the test scope.)
-- Can the signal be sharper? (Assert on the specific symptom, not "didn't crash".)
+- Can the signal be sharper? (Assert on the specific symptom, not "did not crash".)
 - Can it be more deterministic? (Pin time, seed RNG, isolate filesystem, freeze network.)
 
 A 30-second flaky loop is barely better than no loop; a 2-second deterministic one is a debugging superpower.
 
 ### Non-deterministic bugs
 
-The goal is not a clean repro but a **higher reproduction rate**. Loop the trigger 100x, parallelise, add stress, narrow timing windows, inject sleeps. A 50%-flake bug is debuggable; 1% is not, so keep raising the rate until it's debuggable.
+The goal is not a clean repro but a **higher reproduction rate**. Loop the trigger 100x, parallelise, add stress, narrow timing windows, inject sleeps. A 50%-flake bug is debuggable; 1% is not, so keep raising the rate until it is debuggable.
 
 ### When you genuinely cannot build a loop
 
@@ -75,7 +77,7 @@ Confirm:
 
 ### Minimise
 
-Once it's red, shrink the repro to the **smallest scenario that still goes red**. Cut inputs, callers, config, data, and steps **one at a time**, re-running the loop after each cut, and keep only what's load-bearing for the failure.
+Once it is red, shrink the repro to the **smallest scenario that still goes red**. Cut inputs, callers, config, data, and steps **one at a time**, re-running the loop after each cut, and keep only what is load-bearing for the failure.
 
 Done when **every remaining element is load-bearing**: removing any one of them makes the loop go green. Do not proceed until you have reproduced **and** minimised.
 
@@ -89,7 +91,7 @@ Each hypothesis must be **falsifiable**: state the prediction it makes.
 
 If you cannot state the prediction, the hypothesis is a vibe: discard or sharpen it.
 
-**Show the ranked list to the user before testing.** They often have domain knowledge that re-ranks instantly or rules hypotheses out. Don't block on it; proceed with your ranking if the user is unavailable.
+State the ranked list concisely, then start testing from #1 immediately — pause for user input only if a probe is destructive, slow/costly, or requires environment access you lack.
 
 ## Phase 4: Instrument
 
@@ -113,12 +115,12 @@ Write the regression test **before the fix**, provided there is a **correct seam
 
 A correct seam exercises the **real bug pattern** as it occurs at the call site. If the only available seam is too shallow (a unit test that cannot replicate the trigger chain), a test there gives false confidence.
 
-**If no correct seam exists, that itself is a finding.** Note it and flag the architectural gap.
+**If no correct seam exists, that itself is the finding.** Note it and flag the architectural gap.
 
 If a correct seam exists:
 
 1. Turn the minimised repro into a failing test at that seam.
-2. Watch it fail. If you forced the red by mutating code or a fixture, `diff` against a pristine copy to prove the mutation landed before trusting it.
+2. Run the new test against the unfixed code and confirm it fails with the **same symptom** (not a setup error or unrelated exception).
 3. Apply the minimal fix.
 4. Watch the regression test pass.
 5. Re-run the Phase 1 feedback loop against the original (un-minimised) scenario.
