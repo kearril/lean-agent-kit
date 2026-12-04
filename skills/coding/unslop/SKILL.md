@@ -20,6 +20,7 @@ Inspect the target files or diff and strip unnecessary complexity:
 - **Cut defensive noise**: remove redundant null/type checks or try-catch blocks for invariants already guaranteed by types or callers; keep checks at genuine system boundaries.
 - **Fix lazy type escapes**: replace ungrounded casts (`as any`, `!`, bare lint/type ignores) with honest types or real narrowing.
 - **Cut narrating comments**: delete comments that restate what the next line does, changelog-style comments, and section banners. Keep only comments that explain non-obvious constraints or *why*.
+- **Cut hack justifications**: never keep a comment that defends a workaround; later agents read it as precedent and copy the pattern. Fix the root cause when it is in scope; otherwise replace the comment with a short TODO naming the root cause, or a lint/type check.
 - **Never cut**: never strip trust-boundary validation, error handling that prevents data loss, security checks, accessibility, domain invariants, or anything the user explicitly asked for.
 - **Verify zero regression**: after every cleanup pass, run the relevant tests, type-check, and linter to prove behavior is unchanged.
 

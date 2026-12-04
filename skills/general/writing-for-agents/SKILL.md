@@ -12,9 +12,10 @@ When creating or editing a skill (`SKILL.md`), also read [skill-mechanics.md](sk
 ## Workflow
 
 1. **Identify the delta**: write down what the model *fails* to do by default (recurring mistakes, unwritten repo conventions, required artifacts, or anti-patterns). Skip anything frontier models already do reliably.
-2. **Place on the hierarchy**: keep every-run rules in the main file, move branch-only detail behind a sibling reference pointer, and leave cheap environment lookups (`package.json`, directory trees, `--help`) out of docs.
-3. **Draft with crisp levers**: use positive targets, leading words, and checkable completion criteria—never rigid ceremony that blocks judgment on simple cases.
-4. **Prune ruthlessly**: delete no-ops sentence by sentence, deduplicate across files, and check for trigger overlap with sibling skills.
+2. **Prefer a check over a rule**: if API design, types, lint rules, or tests can make the mistake impossible or fail loudly, do that instead and write no prose rule. Prose is for what cannot be checked mechanically.
+3. **Place on the hierarchy**: keep every-run rules in the main file, move branch-only detail behind a sibling reference pointer, and leave cheap environment lookups (`package.json`, directory trees, `--help`) out of docs.
+4. **Draft with crisp levers**: use positive targets, leading words, and checkable completion criteria—never rigid ceremony that blocks judgment on simple cases.
+5. **Prune ruthlessly**: delete no-ops sentence by sentence, deduplicate across files, and check for trigger overlap with sibling skills.
 
 ## Core levers
 
