@@ -50,6 +50,7 @@ npx skills add kearril/my-agent-kit --skill <skill-name>
 
 ### Skills 套件
 
+- **[GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance)** — Chrome / Edge / Firefox / MDN 联合维护的现代 Web 平台最佳实践按需检索技能（覆盖 200+ HTML/CSS/Web API 指南与兼容降级策略）：`npx modern-web-guidance@latest install`
 - **[anthropics/skills](https://github.com/anthropics/skills)** — Anthropic 官方 Agent Skills 标杆仓（含 `docx`/`pdf`/`pptx`/`xlsx`、`frontend-design`、`doc-coauthoring`、`skill-creator` 等）：`npx skills add anthropics/skills`
 - **[mattpocock/skills](https://github.com/mattpocock/skills)** — Matt Pocock 的完整软件工程与效率技能流（含 Spec/Tickets/Implement 流水线）：`npx skills add mattpocock/skills`
 - **[obra/superpowers](https://github.com/obra/superpowers)** — 经典完整 Agent 开发方法论套件（头脑风暴、计划编写、系统化调试、Worktree 与多子代理协同）：`npx skills add obra/superpowers`
