@@ -1,6 +1,6 @@
 ---
 name: how
-description: 'Use for "how does X work", code walkthroughs before changing something, and placement, ownership, or layering questions ("where should this live", "which package owns this", "is this the right layer"). Explains subsystem architecture, runtime flow, and onboarding mental models.'
+description: Explore the codebase via a read-only subagent to explain architecture, runtime flow, or module placement and layering.
 disable-model-invocation: true
 ---
 

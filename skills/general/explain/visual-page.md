@@ -1,33 +1,26 @@
 # Visual Explainer Page
 
-Read this when the user asks to visualize, diagram, or explain a concept, architecture, paper mechanism, diff, or process as a standalone HTML page.
+Read this when the user asks to visualize, diagram, or explain a concept, mechanism, paper, diff, or process as a standalone HTML page.
 
 ## 1. Ground and structure first
 
-1. Inspect the relevant source material (code, spec, paper, notes, or prior context). Separate verified facts from assumptions; never invent missing behaviour.
-2. Decide which relationships actually benefit from visuals (flow, hierarchy, state transition, before-and-after, comparison, or sensitivity) and which belong in short prose.
-3. Lead with the core takeaway. Keep a tight set of sections where each section explains one concrete part, using specific names, paths, interfaces, states, or real values rather than generic labels.
+1. Inspect the relevant source material. Separate verified facts from assumptions; never invent missing behaviour.
+2. Put spatial relationships (flow, hierarchy, state transition, before/after, sensitivity) into visuals and keep prose short beside them.
+3. Lead with the core takeaway. Use concrete titles, real names, interfaces, states, or values instead of generic placeholder labels.
 
-## 2. Build a single self-contained HTML file
+## 2. Build one self-contained HTML file
 
-- **Single offline file**: output one self-contained `.html` file using semantic HTML, inline CSS, and inline SVG. Avoid external CDN scripts, web fonts, or runtime dependencies unless the user explicitly asks for them.
-- **Output location**: save where the user specifies; otherwise pick a clear, non-intrusive filename (`<topic>-explainer.html` in the current directory or OS temp directory when inside a clean repo you should not dirty) and report the resolved path.
-- **Subject-fitted design**: choose typography, spacing, and a restrained color palette that suit the topic instead of defaulting to a generic dashboard or slide template. Support readable desktop and narrow mobile widths without forcing a fixed desktop aspect ratio.
-- **Right medium per visual**:
-  - Use inline **SVG** for architectures, flows, causal graphs, geometry, and state machines.
-  - Use structured **HTML + CSS** for side-by-side comparisons, timelines, annotated code/formula cards, and worked numerical examples.
-  - Keep diagram labels short and place explanatory text beside—not crammed inside—the graphic.
-- **Progressive staging**: when a system has three or more interacting components, build the diagram in stages (introduce the core loop first, then layer additional components or failure modes) so the reader never confronts a wall of boxes at once.
-- **Purposeful interaction only**: add lightweight vanilla JS controls (e.g., toggling a condition, stepping through stages, tweaking a formula parameter, or switching before/after states) *only* when interacting directly teaches a relationship. Ensure controls are keyboard-accessible with visible focus states, respect `prefers-reduced-motion`, and provide text equivalents for meaningful graphics.
-- Skip decorative charts, gratuitous gradients, icons, or animations that do not clarify the source material.
+- **Zero external dependencies**: output a single offline `.html` file using semantic HTML, inline CSS, and inline SVG (no CDN scripts or remote fonts unless explicitly requested).
+- **Output location**: save where the user specifies; otherwise resolve and save to the OS temporary directory (Windows `$env:TEMP` / Unix `${TMPDIR:-/tmp}`) as `<topic>-explainer.html` so repositories stay clean.
+- **Subject-fitted responsive design**: pick typography, spacing, and a restrained palette suited to the topic rather than a generic dashboard template. Support desktop and narrow mobile widths cleanly without forcing a fixed desktop aspect ratio.
+- **Medium & SVG hygiene**:
+  - Use inline **SVG** for flows, causal graphs, geometry, and state machines; always set an explicit `viewBox`, generous padding, and short labels (keep long explanations in HTML beside the graphic) so text never clips or overlaps across widths.
+  - Use structured **HTML + CSS** for comparisons, timelines, annotated formula/code cards, and worked numerical examples.
+- **Progressive staging**: for three or more interacting components, introduce the core loop first and layer additional components or failure modes in stages rather than dumping a wall of boxes.
+- **Purposeful interaction only**: add lightweight vanilla JS controls (toggling a condition, stepping stages, adjusting a formula input) *only* when interacting directly teaches a relationship. Ensure keyboard accessibility, visible focus states, `prefers-reduced-motion` support, and text equivalents for key graphics.
 
-## 3. Verify before handing over
+## 3. Verify and report
 
-If a browser or rendering tool is available in the current environment, open the generated HTML file and inspect it at both desktop and narrow mobile widths:
+If a browser or rendering tool is available, open the file and inspect both desktop and narrow mobile widths for clipped/overlapping text, contrast, keyboard controls, zero console errors, and factual fidelity—fixing defects before finishing. If no renderer is available, state explicitly that layout rendering was not visually verified.
 
-- No clipped, overlapping, or overflowing text or SVG labels.
-- Clear contrast, legible typography, and intact layout at both widths.
-- Interactive controls work via keyboard and produce zero console errors or failed requests.
-- Every factual claim, label, and number matches the source material.
-
-Fix any defects found before returning the file. If no browser or renderer is available, state explicitly that layout rendering was not visually verified. Return the resolved file link and a brief summary of what the page covers and what was verified.
+Return the resolved absolute file path plus a brief note on what the page covers and what was verified.

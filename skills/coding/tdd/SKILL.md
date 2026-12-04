@@ -1,32 +1,39 @@
 ---
 name: tdd
-description: 'Test-driven development. Use when the user wants to build features or fix well-understood bugs test-first, mentions "red-green-refactor", or wants behavior-driven integration tests.'
+description: Test-driven development through public seams using vertical red-green-refactor slices.
+disable-model-invocation: true
 ---
 
 # Test-Driven Development
 
-TDD is the red → green loop. This skill is the reference that makes that loop produce tests worth keeping: what a good test is, where tests go, the anti-patterns, and the rules of the loop. Every section applies on every cycle: consult them before and during the loop, not after.
+Build behaviour through **red -> green -> refactor** vertical slices tested at public seams.
 
-## What a good test is
+## 1. Establish seams first
 
-Tests verify behavior through public interfaces, not implementation details. Code can change entirely; tests should not. A good test reads like a specification: "user can checkout with valid cart" tells you exactly what capability exists, and it survives refactors because it does not care about internal structure.
+A **seam** is the public boundary where callers observe behaviour without reaching into internals. Write tests at seams so they read like specifications and survive refactors.
 
-See [tests.md](tests.md) for examples and [mocking.md](mocking.md) for mocking guidelines.
+Before writing tests, state the seam(s) under test and what each covers or misses. If the seam is already settled and unambiguous, state it briefly and proceed; if multiple reasonable seams exist, confirm with the user first.
 
-## Seams: where tests go
+## 2. Test boundaries & mocking
 
-A **seam** is the public boundary you test at: the interface where you observe behavior without reaching inside. Tests live at seams, never against internals.
+Mock or swap with an in-memory fake at **system boundaries only**:
 
-**Establish the seams before writing tests.** Write down the seams under test with a one-line note on what each catches and misses. If the public seam is already settled in the conversation (e.g. right after architectural design) and unambiguous, state it briefly and proceed; if multiple reasonable seams exist or the test boundary is unclear, confirm with the user before writing tests.
+- **Third-party APIs**: mock at an injected port.
+- **Your own remote services across a network**: inject a port (production transport vs. in-memory fake).
+- **Databases & filesystems**: prefer a local test stand-in (embedded DB, temp dir, in-memory FS) before mocking.
+- **Time & randomness**: inject clock/RNG boundaries.
+- **Never mock** in-process modules, classes, or pure helpers you own.
 
-## Anti-patterns
+**Prefer domain-specific ports over generic pass-through clients**: expose explicit operations (e.g. `getUser`, `createOrder`) rather than a generic `request(endpoint, opts)` dispatcher so test doubles stay simple, typed, and free of conditional routing.
 
-- **Implementation-coupled**: mocks internal collaborators, tests private methods, or verifies through a side channel (querying the database instead of using the interface). The tell: the test breaks when you refactor but behavior has not changed.
-- **Tautological**: the assertion recomputes the expected value the way the code does (`expect(add(a, b)).toBe(a + b)`, a snapshot derived by hand the same way, a constant asserted equal to itself), so it passes by construction and can never disagree with the code. Expected values must come from an independent source of truth: a known-good literal, a worked example, or the spec.
-- **Horizontal slicing**: writing all tests first, then all implementation. Bulk tests verify _imagined_ behavior: you test the _shape_ of things rather than user-facing behavior, the tests go insensitive to real changes, and you commit to test structure before understanding the implementation. Work in **vertical slices** instead: one test → one implementation → repeat, each test a **tracer bullet** that responds to what the last cycle taught you.
+## 3. Anti-patterns to avoid
 
-## Rules of the loop
+- **Implementation-coupled tests**: mocking internal collaborators, testing private helpers, or asserting via hidden internal state instead of the public interface.
+- **Tautological assertions**: recomputing the expected value with the same logic as the code under test. Derive expected values from known-good literals, worked examples, or the spec.
+- **Horizontal slicing**: writing all tests up front before any implementation. Bulk tests lock in imagined structure; work in **vertical slices** instead so each cycle informs the next.
 
-- **Red before green.** Write the failing test first, watch it fail, then write only enough code to pass it. Do not anticipate future tests or add speculative features.
-- **One slice at a time.** One seam, one test, one minimal implementation per cycle.
-- **Keep refactoring separate.** Finish the red → green behavior slices before doing structural cleanup, and re-run the suite after every refactor step.
+## 4. Rules of the loop
+
+- **Red before green**: write a failing test for the next small behaviour slice, confirm it fails for the right reason, then write only enough code to pass it.
+- **Right-sized vertical slices**: keep each cycle to one cohesive behavioural slice (batch closely related assertions when build/test startup is slow, rather than paying full suite startup per trivial assertion).
+- **Keep refactoring separate**: finish the red -> green slices before structural cleanup, and re-run the relevant suite after every refactor step.

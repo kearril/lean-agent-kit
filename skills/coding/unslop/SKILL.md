@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: Cut AI tells from prose and remove redundant bloat from code without changing behavior. Use when cleaning up a diff, PR description, docs, comments, or over-engineered code.
+description: Remove redundant bloat from code and AI tells from prose while preserving behavior and meaning.
 disable-model-invocation: true
 ---
 
@@ -25,7 +25,7 @@ Inspect the target files or diff and strip unnecessary complexity:
 
 ## Prose (Docs, Comments, Commit Messages, PR Descriptions)
 
-Edit text to remove AI patterns while preserving meaning and intended tone.
+Edit text to remove AI patterns while preserving meaning, intended tone, and the target repository's existing style conventions (repo style overrides generic formatting rules below).
 
 ### Language-agnostic rules
 
@@ -49,8 +49,7 @@ Apply these only when editing English text:
 - Say "is" or "has", not "serves as", "stands as", "boasts", or "features".
 - No "not just X, but Y". State the point directly.
 - No "from X to Y" unless X and Y sit on a real scale.
-- No em dashes, en dashes, or hyphens used as dashes, and no parentheses in their place. Use a period or a comma.
-- A colon goes before a list or an example, never mid-sentence as a connector.
-- Sentence case headings; straight quotes.
-- Cut filler ("in order to" -> "to"; delete "it is important to note that"). One hedge at most: "may".
+- Avoid gratuitous em-dash asides; prefer periods, commas, or concise parentheses where genuinely helpful (e.g. acronyms, units, brief clarifications).
+- Prefer sentence-case headings and straight quotes unless the repo uses another convention.
+- Cut filler ("in order to" -> "to"; delete "it is important to note that") and avoid stacked hedges ("might potentially tend to").
 - Use the plain word ("use", not "utilize" or "leverage" as a buzzword); no personified code or figurative verbs where a literal phrase exists.

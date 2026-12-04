@@ -27,19 +27,20 @@ npx skills add kearril/my-agent-kit --skill <skill-name>
 | :--- | :--- | :--- | :--- |
 | [`how`](./skills/coding/how/SKILL.md) | 手动调用 | 派只读子代理探索代码库，输出架构心智模型或模块落位/分层建议 | `pstack` |
 | [`grill-me`](./skills/coding/grill-me/SKILL.md) | 手动调用 | 基于决策树与前沿分轮的高压需求/方案访谈，逐题附推荐选项 | `mattpocock/skills` |
-| [`architect`](./skills/coding/architect/SKILL.md) | 手动 / 自动 | 深模块设计与最小复用阶梯、双骨架推演，含浅模块深化与并行多方案对比参考 | `pstack` + `mattpocock/skills` + `ponytail` |
-| [`tdd`](./skills/coding/tdd/SKILL.md) | 手动 / 自动 | 先定公共边界（Seam）再做红-绿垂直切片，含测试与 Mock 指南 | `mattpocock/skills` |
-| [`debug`](./skills/coding/debug/SKILL.md) | 手动 / 自动 | 六阶段根因诊断（红灯反馈环、最小复现、可证伪假设、质疑前提与回归测试） | `mattpocock/skills` + `pstack` |
-| [`code-review`](./skills/coding/code-review/SKILL.md) | 手动 / 自动 | 双轴并行子代理审查：规范 + 跨 diff 调用方与生产风险 + Fowler 坏味道 vs Spec 对齐 | `mattpocock/skills` + `ponytail` |
+| [`architect`](./skills/coding/architect/SKILL.md) | 手动调用 | 深模块设计、5 级复用阶梯、依赖分层与双骨架推演，含并行多方案对比参考 | `pstack` + `mattpocock/skills` + `ponytail` |
+| [`tdd`](./skills/coding/tdd/SKILL.md) | 手动调用 | 先定公共边界（Seam）再做红-绿垂直切片，含系统边界 Mock/Port 约束 | `mattpocock/skills` |
+| [`ship`](./skills/coding/ship/SKILL.md) | 手动调用 | 方案拍板后一键端到端交付管线：边界复用核对 → 垂直切片实现与测试 → Diff 清理 → 独立只读子代理审查至全绿 | 自研编排（融合上述单点流程） |
+| [`debug`](./skills/coding/debug/SKILL.md) | 手动 / 自动 | 五阶段根因诊断（红灯复现环、可证伪假设、自动化探针、质疑前提与回归测试） | `mattpocock/skills` + `pstack` |
+| [`code-review`](./skills/coding/code-review/SKILL.md) | 手动调用 | 双轴审查：规范 + 跨 diff 调用方与生产风险 vs Spec 对齐（支持小 diff 直审与并行盲审） | `mattpocock/skills` + `ponytail` |
 | [`unslop`](./skills/coding/unslop/SKILL.md) | 手动调用 | 清理代码冗余（复用优先、守住安全/校验红线）与中英文技术文案 AI 味 | `pstack` + `ponytail` |
 
 ### General ([`skills/general/`](./skills/general/))
 
 | Skill | 触发方式 | 说明 | 灵感来源 |
 | :--- | :--- | :--- | :--- |
-| [`explain`](./skills/general/explain/SKILL.md) | 手动 / 自动 | 把复杂概念、公式、论文机制或系统架构讲到能辨认、推导与迁移；按需生成单文件离线 HTML 交互图解页 | `lijigang/ljg-skills` + `owainlewis/agent-skills` |
-| [`handoff`](./skills/general/handoff/SKILL.md) | 手动调用 | 将当前会话状态、决策原因与下一步打包存盘（系统临时目录、自动脱敏），并附可直接粘贴的跨会话/跨端启动词 | `mattpocock/skills` + `CanyonRuss/skills` |
-| [`writing-for-agents`](./skills/general/writing-for-agents/SKILL.md) | 手动 / 自动 | 编写与精简 `SKILL.md`、`AGENTS.md`、`CLAUDE.md` 的元指南，含 Context 预算、渐进式披露与跨端技能规范 | `mattpocock/skills` |
+| [`explain`](./skills/general/explain/SKILL.md) | 手动调用 | 把复杂概念、公式、论文机制或权衡讲透；按需生成单文件离线 HTML 交互图解页 | `lijigang/ljg-skills` + `owainlewis/agent-skills` |
+| [`handoff`](./skills/general/handoff/SKILL.md) | 手动调用 | 核验实时状态后将当前会话决策与下一步打包存盘（系统临时目录、自动脱敏），并附跨端启动词 | `mattpocock/skills` + `CanyonRuss/skills` |
+| [`writing-for-agents`](./skills/general/writing-for-agents/SKILL.md) | 手动 / 自动 | 编写与精简 `SKILL.md`、`AGENTS.md`、`CLAUDE.md` 的元指南，含防过度约束、渐进式披露与跨端规范 | `mattpocock/skills` |
 
 > 注：表中「手动调用」通过 frontmatter 的 `disable-model-invocation: true` 实现，具体生效情况取决于客户端对该扩展字段的支持。
 

@@ -1,6 +1,6 @@
 ---
 name: grill-me
-description: 'A relentless, structured interview to sharpen a plan, design, or decision before building. Use when requirements are ambiguous, multiple design tradeoffs are open, or the user wants their thinking stress-tested before writing code.'
+description: Relentless, decision-tree interview to sharpen a plan, design, or decision before building.
 disable-model-invocation: true
 ---
 
