@@ -28,11 +28,11 @@ npx skills add kearril/my-agent-kit --skill <skill-name>
 | [`how`](./skills/coding/how/SKILL.md) | 手动调用 | 派只读子代理探索代码库，输出面向资深工程师的架构心智模型 | `pstack` |
 | [`why`](./skills/coding/why/SKILL.md) | 手动调用 | 从 Git 历史、PR 与文档追溯设计动机与权衡，拒绝凭代码脑补 | `pstack` |
 | [`grill-me`](./skills/coding/grill-me/SKILL.md) | 手动调用 | 基于决策树与前沿分轮的高压需求/方案访谈，逐题附推荐选项 | `mattpocock/skills` |
-| [`architect`](./skills/coding/architect/SKILL.md) | 手动调用 | 写代码前先画出两套不同结构骨架（类型、签名、模块与状态归属）再拍板 | `pstack` |
+| [`architect`](./skills/coding/architect/SKILL.md) | 手动 / 自动 | 深模块设计与最小复用阶梯、双骨架推演，含浅模块深化与并行多方案对比参考 | `pstack` + `mattpocock/skills` + `ponytail` |
 | [`tdd`](./skills/coding/tdd/SKILL.md) | 手动 / 自动 | 先定公共边界（Seam）再做红-绿垂直切片，含测试与 Mock 指南 | `mattpocock/skills` |
 | [`debug`](./skills/coding/debug/SKILL.md) | 手动 / 自动 | 六阶段根因诊断（红灯反馈环、最小复现、可证伪假设、质疑前提与回归测试） | `mattpocock/skills` + `pstack` |
-| [`code-review`](./skills/coding/code-review/SKILL.md) | 手动 / 自动 | 双轴（Standards + Fowler 坏味道基线 vs Spec）并行子代理审查 | `mattpocock/skills` |
-| [`unslop`](./skills/coding/unslop/SKILL.md) | 手动调用 | 清理代码冗余（死代码、过度抽象、废话注释、懒强转）与技术文案 AI 味 | `pstack` |
+| [`code-review`](./skills/coding/code-review/SKILL.md) | 手动 / 自动 | 双轴并行子代理审查：规范 + 跨 diff 调用方与生产风险 + Fowler 坏味道 vs Spec 对齐 | `mattpocock/skills` + `ponytail` |
+| [`unslop`](./skills/coding/unslop/SKILL.md) | 手动调用 | 清理代码冗余（复用优先、守住安全/校验红线）与技术文案 AI 味 | `pstack` + `ponytail` |
 
 ## 外部项目导航
 
@@ -42,6 +42,7 @@ npx skills add kearril/my-agent-kit --skill <skill-name>
 
 - **[mattpocock/skills](https://github.com/mattpocock/skills)** — Matt Pocock 的完整软件工程与效率技能流（含 Spec/Tickets/Implement 流水线）：`npx skills add mattpocock/skills`
 - **[pstack (cursor/plugins)](https://github.com/cursor/plugins/tree/main/pstack)** — Lauren Tan (`@poteto`) 的硬核工程技能、剧本与原则合集（社区跨端移植版参考 [PickleBoxer/pstack](https://github.com/PickleBoxer/pstack)）
+- **[DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)** — 极致极简主义「懒资深开发」模式、安全质量审查与仓库审计套件（支持 Claude Code / Codex 插件及跨端规则）
 
 ### CLI 与外部工具
 

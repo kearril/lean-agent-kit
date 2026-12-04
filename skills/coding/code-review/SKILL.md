@@ -35,7 +35,14 @@ Look for the originating requirements, in this order:
 
 Search the repo for files that document how code should be written (`AGENTS.md`, `CLAUDE.md`, `CODING_STANDARDS.md`, `CONTRIBUTING.md`, style guides, etc.).
 
-On top of whatever the repo documents, the Standards axis always carries the **smell baseline** below (Fowler, _Refactoring_, ch. 3), which applies even when a repo documents nothing. Two rules bind it:
+On top of whatever the repo documents, the Standards axis always carries two built-in baselines that apply even when a repo documents nothing:
+
+1. **Production risk & caller-impact check**:
+   - **Read beyond the diff**: whenever a signature, return value, or behavior changes, grep every caller across the codebase to catch untouched files broken by the change.
+   - **Real failure modes**: check for concrete bugs (empty/zero/boundary/timezone edge cases, broken callers), security or data-loss risks (missing trust-boundary validation, swallowed errors, partial writes), and scale risks relative to expected load (check-then-write races, N+1 queries, unbounded growth).
+   - **No concrete case, no finding**: every bug, risk, or smell finding must name a concrete input or scenario and what goes wrong. Skip vague style taste and "consider..." filler.
+
+2. **Smell baseline** (Fowler, _Refactoring_, ch. 3). Two rules bind it:
 
 - **The repo overrides.** A documented repo standard always wins; where it endorses something the baseline would flag, suppress the smell.
 - **Always a judgement call.** Each smell is a labelled heuristic ("possible Feature Envy"), never a hard violation. Skip anything automated tooling (linters, formatters, type-checkers) already enforces.
@@ -62,8 +69,8 @@ Spawn both read-only subagents together with fresh context windows and collect t
 **Standards subagent prompt** must include:
 
 - Both diff commands and the commit list.
-- The list of standards-source files found in step 3, **plus the smell baseline from step 3** pasted in full (the subagent has no other access to it).
-- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard (cite file + rule), and (b) any baseline smell you spot (name it and quote the hunk). Distinguish hard violations from judgement calls: documented-standard breaches can be hard, baseline smells are always judgement calls, and documented repo standards override the baseline. Skip anything tooling already enforces. Under 400 words."
+- The list of standards-source files found in step 3, **plus the production risk check and smell baseline from step 3** pasted in full (the subagent has no other access to them).
+- The brief: "Review the diff and grep callers outside the diff whenever a signature, return value, or behavior changes. Report, per file/hunk where relevant: (a) violations of documented standards (cite file + rule); (b) concrete bugs, security/data-loss risks, broken callers outside the diff, or scale issues; and (c) baseline smells (name the smell and quote the hunk). Every finding outside a hard standard breach must state a concrete trigger scenario and failure mode — skip style taste and vague worries. Distinguish hard violations/bugs from judgement calls, and let documented repo standards override baseline smells. Skip anything tooling already enforces. Under 450 words."
 
 **Spec subagent prompt** must include:
 

@@ -13,10 +13,12 @@ Remove AI-generated bloat from code and prose while preserving behavior and mean
 Inspect the target files or diff and strip unnecessary complexity:
 
 - **Subtract before adding**: remove dead code, unused exports, stale feature flags, and temporary compatibility shims instead of layering on top of them.
+- **Replace reinvention with reuse**: replace hand-rolled utilities or boilerplate with existing repo helpers, standard library APIs, or native platform features when behavior is equivalent.
 - **Cut speculative abstractions**: inline single-use helpers, pass-through wrappers, and premature interfaces that hide nothing and serve no second caller.
 - **Cut defensive noise**: remove redundant null/type checks or try-catch blocks for invariants already guaranteed by types or callers; keep checks at genuine system boundaries.
 - **Fix lazy type escapes**: replace ungrounded casts (`as any`, `!`, bare lint/type ignores) with honest types or real narrowing.
 - **Cut narrating comments**: delete comments that restate what the next line does, changelog-style comments, and section banners. Keep only comments that explain non-obvious constraints or *why*.
+- **Never cut**: never strip trust-boundary validation, error handling that prevents data loss, security checks, accessibility, or anything the user explicitly asked for.
 - **Verify zero regression**: after every cleanup pass, run the relevant tests, type-check, and linter to prove behavior is unchanged.
 
 ## Prose (Docs, Comments, Commit Messages, PR Descriptions)
