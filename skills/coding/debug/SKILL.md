@@ -26,7 +26,7 @@ Done when you have run the command at least once, confirmed it matches the user'
 
 ## Phase 2: Hypothesise
 
-List the **2–4 most plausible falsifiable hypotheses** ranked by likelihood (unless a single clear mechanism already explains the evidence). Each hypothesis must state a concrete test prediction:
+List the plausible **falsifiable hypotheses**, ranked by likelihood (one is enough when a single clear mechanism already explains the evidence). Each hypothesis must state a concrete test prediction:
 
 > "If `<X>` is the cause, then `<probe Y>` will show `<observable Z>`."
 

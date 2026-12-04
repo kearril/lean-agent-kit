@@ -14,15 +14,16 @@ A **seam** is the public boundary where callers observe behaviour without reachi
 
 Before writing tests, state the seam(s) under test and what each covers or misses. If the seam is already settled and unambiguous, state it briefly and proceed; if multiple reasonable seams exist, confirm with the user first.
 
-## 2. Test boundaries & mocking
+## 2. Dependency categories & test doubles
 
-Mock or swap with an in-memory fake at **system boundaries only**:
+Classify each dependency to decide where a seam is real and what to substitute. Mock or swap with an in-memory fake at **system boundaries only**:
 
-- **Third-party APIs**: mock at an injected port.
-- **Your own remote services across a network**: inject a port (production transport vs. in-memory fake).
-- **Databases & filesystems**: prefer a local test stand-in (embedded DB, temp dir, in-memory FS) before mocking.
-- **Time & randomness**: inject clock/RNG boundaries.
-- **Never mock** in-process modules, classes, or pure helpers you own.
+1. **In-process** (pure logic, in-memory state, modules, classes, or helpers you own): merge freely and test directly through the interface. **Never mock.**
+2. **Local-substitutable** (databases, filesystems): test against a local stand-in (embedded DB, temp dir, in-memory FS) before mocking; keep the seam internal.
+3. **Remote but owned** (your own services across a network): inject a port (production transport vs. in-memory fake).
+4. **True external** (third-party APIs): inject a port and mock it.
+
+Inject clock/RNG boundaries for time and randomness.
 
 **Prefer domain-specific ports over generic pass-through clients**: expose explicit operations (e.g. `getUser`, `createOrder`) rather than a generic `request(endpoint, opts)` dispatcher so test doubles stay simple, typed, and free of conditional routing.
 

@@ -26,12 +26,7 @@ Core checks:
 - **The interface is the test surface**: callers and tests cross the same seam. If you have to test *past* the interface, the shape is wrong.
 - **One adapter = hypothetical seam; two adapters = real seam**: do not add a port/interface unless at least two concrete adapters exist (typically production + test). Keep internal seams private.
 
-Classify dependencies to decide how to deepen and test a module:
-
-1. **In-process** (pure logic, in-memory state): merge freely and test directly through the interface; no adapter needed.
-2. **Local-substitutable** (embedded DB, temp dir, in-memory FS): test against the local stand-in; keep the seam internal.
-3. **Remote but owned** (your own services over a network): define a domain-specific **port** at the seam; inject transport in production and an in-memory fake in tests.
-4. **True external** (third-party APIs): inject a domain-specific port and supply a mock adapter in tests.
+Classify dependencies with the four categories in [tdd](../tdd/SKILL.md) §2 (in-process, local-substitutable, remote but owned, true external) to decide how to deepen and test a module.
 
 When deepening shallow modules, **replace rather than layer** tests: delete obsolete unit tests on old shallow pieces once interface-level tests cover the behaviour.
 
