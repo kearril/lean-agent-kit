@@ -38,7 +38,7 @@ Search the repo for files that document how code should be written (`AGENTS.md`,
 On top of whatever the repo documents, the Standards axis always carries two built-in baselines that apply even when a repo documents nothing:
 
 1. **Production risk & caller-impact check**:
-   - **Read beyond the diff**: whenever a signature, return value, or behavior changes, grep every caller across the codebase to catch untouched files broken by the change.
+   - **Read beyond the diff**: whenever a signature, return value, or behavior changes, search for every caller across the codebase to catch untouched files broken by the change.
    - **Real failure modes**: check for concrete bugs (empty/zero/boundary/timezone edge cases, broken callers), security or data-loss risks (missing trust-boundary validation, swallowed errors, partial writes), and scale risks relative to expected load (check-then-write races, N+1 queries, unbounded growth).
    - **No concrete case, no finding**: every bug, risk, or smell finding must name a concrete input or scenario and what goes wrong. Skip vague style taste and "consider..." filler.
 
@@ -70,7 +70,7 @@ Spawn both read-only subagents together with fresh context windows and collect t
 
 - Both diff commands and the commit list.
 - The list of standards-source files found in step 3, **plus the production risk check and smell baseline from step 3** pasted in full (the subagent has no other access to them).
-- The brief: "Review the diff and grep callers outside the diff whenever a signature, return value, or behavior changes. Report, per file/hunk where relevant: (a) violations of documented standards (cite file + rule); (b) concrete bugs, security/data-loss risks, broken callers outside the diff, or scale issues; and (c) baseline smells (name the smell and quote the hunk). Every finding outside a hard standard breach must state a concrete trigger scenario and failure mode — skip style taste and vague worries. Distinguish hard violations/bugs from judgement calls, and let documented repo standards override baseline smells. Skip anything tooling already enforces. Under 450 words."
+- The brief: "Review the diff and search for callers outside the diff whenever a signature, return value, or behavior changes. Report, per file/hunk where relevant: (a) violations of documented standards (cite file + rule); (b) concrete bugs, security/data-loss risks, broken callers outside the diff, or scale issues; and (c) baseline smells (name the smell and quote the hunk). Every finding outside a hard standard breach must state a concrete trigger scenario and failure mode — skip style taste and vague worries. Distinguish hard violations/bugs from judgement calls, and let documented repo standards override baseline smells. Skip anything tooling already enforces. Under 450 words."
 
 **Spec subagent prompt** must include:
 

@@ -99,9 +99,9 @@ Tool preference:
 
 1. **Debugger / REPL inspection** if the env supports it. One breakpoint beats ten logs.
 2. **Targeted logs** at the boundaries that distinguish hypotheses.
-3. Never "log everything and grep".
+3. Never "log everything and search through it later".
 
-**Tag every debug log** with a unique prefix, e.g. `[DEBUG-a4f2]`. Cleanup at the end becomes a single grep. Untagged logs survive; tagged logs die.
+**Tag every debug log** with a unique prefix, e.g. `[DEBUG-a4f2]`. Cleanup at the end becomes a single search. Untagged logs survive; tagged logs die.
 
 **Attack the premise.** If two consecutive hypotheses or attempted fixes along the same line of reasoning fail, stop patching and question the shared assumption (wrong file/build/process, cached state, misread contract, or the symptom is downstream of a different system entirely).
 
@@ -129,6 +129,6 @@ Required before declaring done:
 
 - [ ] Original repro no longer reproduces (re-run the Phase 1 loop and show real passing output)
 - [ ] Regression test passes (or absence of seam is documented)
-- [ ] All `[DEBUG-...]` instrumentation removed (`grep` the prefix)
+- [ ] All `[DEBUG-...]` instrumentation removed (search the repo for the prefix)
 - [ ] Throwaway harnesses deleted
 - [ ] The confirmed root cause is stated clearly in your report (and commit/PR message if committing)
