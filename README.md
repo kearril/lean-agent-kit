@@ -58,7 +58,31 @@ npx skills add kearril/my-agent-kit --skill <skill-name>
 
 ### CLI 与外部工具
 
-- _待补充_
+#### 通用基石 CLI（低噪音、结构化、非交互，大幅提升 Agent 读写与处理效率）
+
+- **代码检索与重构**
+  - **[ripgrep (`rg`)](https://github.com/BurntSushi/ripgrep)** — 全文正则搜索事实标准，自动尊重 `.gitignore`、跳过二进制，极快且省上下文
+  - **[fd](https://github.com/sharkdp/fd)** — `find` 的现代替代，默认遵循 `.gitignore`，按类型/后缀/深度定位文件
+  - **[ast-grep (`sg`)](https://github.com/ast-grep/ast-grep)** — 基于 Tree-sitter 的跨语言 AST 级代码搜索与安全批量重构，不误伤注释与字符串
+- **结构化数据与配置**
+  - **[jq](https://github.com/jqlang/jq)** — JSON 查询与转换事实标准，按字段精准抽取大型 API 响应与日志，大幅减少上下文浪费
+  - **[yq](https://github.com/mikefarah/yq)** — YAML / TOML / XML / JSON 通吃的 `jq`（Mike Farah Go 版），适合读写各类配置文件与 frontmatter
+  - **[DuckDB](https://github.com/duckdb/duckdb)** — 零依赖单文件嵌入式 SQL 引擎，直接对本地 CSV / Parquet / JSON / SQLite 做聚合分析
+- **协作与临时脚本运行**
+  - **[GitHub CLI (`gh`)](https://github.com/cli/cli)** — 非交互管理 PR、Issue、Release，并可直接拉取失败的 CI 日志（`gh run view --log-failed`）
+  - **[uv](https://github.com/astral-sh/uv)** — 极速 Python 包与脚本运行器，可用 `uv run --with ...` 零环境污染运行临时数据处理或绘图脚本
+- **文档与多媒体处理**
+  - **[pandoc](https://github.com/jgm/pandoc)** — 多格式文档双向转换瑞士军刀（Markdown / LaTeX / DOCX / PDF / HTML 互转）
+  - **[Poppler](https://poppler.freedesktop.org/)** — 轻量 PDF 工具集（`pdftotext` 抽文本、`pdfinfo` 查元数据、`pdftoppm` 按页转图供多模态模型审阅公式与排版）
+  - **[FFmpeg](https://ffmpeg.org/)** — 音视频转码、抽帧、裁剪与音轨提取基石
+  - **[ImageMagick](https://imagemagick.org/)** — 批量图片缩放、裁切、拼接与格式转换
+  - **[yt-dlp](https://github.com/yt-dlp/yt-dlp)** — 在线视频、音频与字幕拉取，配合 Agent 做字幕总结与转录
+
+#### Agent 专用 CLI（以无障碍树 `ref` 与结构化输出替代重型 MCP）
+
+- **[agent-browser](https://github.com/vercel-labs/agent-browser)** — Vercel 出品的 Agent 浏览器自动化 CLI，通过无障碍树快照与元素 `ref` 操控网页，极省上下文
+- **[agent-desktop](https://github.com/vercel-labs/agent-desktop)** — Vercel 出品的跨平台桌面 GUI 自动化 CLI（macOS AX / Windows UIA / Linux AT-SPI），通过系统原生无障碍树操作桌面应用
+- **[OfficeCLI](https://github.com/iOfficeAI/OfficeCLI)** — 专为 AI Agent 设计的单二进制 Office 工具，免装 Office 即可精准读写、编辑与校对 `.docx` / `.xlsx` / `.pptx`
 
 ### MCP 服务
 
