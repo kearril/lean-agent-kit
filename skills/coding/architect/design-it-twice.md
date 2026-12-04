@@ -9,12 +9,12 @@ When an interface or module boundary is high-stakes or contested, dispatch paral
 Write a short problem framing covering:
 
 - Constraints any new interface must satisfy
-- Dependencies involved and their categories (see [SKILL.md](SKILL.md))
+- Dependencies involved and their categories (see [tdd](../tdd/SKILL.md) §2)
 - A rough illustrative sketch to ground the constraints (not a final proposal)
 
 ### 2. Spawn parallel subagents
 
-Spawn 3+ read-only subagents in parallel, each with a fresh context window. Give every subagent the same technical brief (relevant file paths, coupling details, dependency categories from [SKILL.md](SKILL.md), domain terminology, and what sits behind the seam), plus a **distinct design constraint**:
+Spawn 3+ read-only subagents in parallel, each with a fresh context window. Give every subagent the same technical brief (relevant file paths, coupling details, dependency categories from [tdd](../tdd/SKILL.md) §2, domain terminology, and what sits behind the seam), plus a **distinct design constraint**:
 
 - **Subagent 1**: "Minimize the interface: aim for 1-3 entry points max. Maximise leverage per entry point."
 - **Subagent 2**: "Maximise flexibility: support varied callers and extension cleanly." *(Used to expose extension trade-offs; Step 3 still filters speculative flexibility via the Reuse ladder.)*
