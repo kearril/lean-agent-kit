@@ -49,6 +49,8 @@ Write the regression test **before the fix** whenever a **correct seam** exists 
 2. Apply the minimal fix and verify the regression test passes.
 3. Re-run the Phase 1 command against the original un-shrunk scenario.
 
+If the root cause is a misuse pattern likely to recur (an API that is easy to call wrong, a construct that keeps causing this class of bug), propose a lint rule, type constraint, or API change that makes it impossible, not just this one fix.
+
 ## Phase 5: Cleanup & report
 
 Before declaring done:
