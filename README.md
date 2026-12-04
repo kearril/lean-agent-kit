@@ -29,7 +29,7 @@ npx skills add kearril/my-agent-kit --skill <skill-name>
 | [`grill-me`](./skills/coding/grill-me/SKILL.md) | 手动调用 | 基于决策树与前沿分轮的高压需求/方案访谈，逐题附推荐选项 | `mattpocock/skills` |
 | [`architect`](./skills/coding/architect/SKILL.md) | 手动调用 | 深模块设计、5 级复用阶梯、依赖分层与双骨架推演，含并行多方案对比参考 | `pstack` + `mattpocock/skills` + `ponytail` |
 | [`tdd`](./skills/coding/tdd/SKILL.md) | 手动调用 | 先定公共边界（Seam）再做红-绿垂直切片，含系统边界 Mock/Port 约束 | `mattpocock/skills` |
-| [`ship`](./skills/coding/ship/SKILL.md) | 手动调用 | 方案拍板后一键端到端编排器：按阶段加载 `architect`（按需）→ `tdd` → `unslop` → 独立只读子代理 `code-review` 至全绿 | 自研编排器 |
+| [`ship`](./skills/coding/ship/SKILL.md) | 手动调用 | 方案拍板后一键端到端编排器：按阶段加载 `architect`（按需）→ `tdd`（按需红绿）→ `unslop` → 主会话并行派规范 / Spec 只读子代理执行 `code-review` 至全绿 | 自研编排器 |
 | [`debug`](./skills/coding/debug/SKILL.md) | 手动 / 自动 | 五阶段根因诊断（红灯复现环、可证伪假设、自动化探针、质疑前提与回归测试） | `mattpocock/skills` + `pstack` |
 | [`code-review`](./skills/coding/code-review/SKILL.md) | 手动调用 | 双轴审查：规范 + 跨 diff 调用方与生产风险 vs Spec 对齐（支持小 diff 直审与并行盲审） | `mattpocock/skills` + `ponytail` |
 | [`unslop`](./skills/coding/unslop/SKILL.md) | 手动调用 | 清理代码冗余（复用优先、守住安全/校验红线）与中英文技术文案 AI 味 | `pstack` + `ponytail` |

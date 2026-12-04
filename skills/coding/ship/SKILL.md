@@ -23,7 +23,7 @@ If the plan introduces a new module, public seam, or non-trivial structural chan
 
 ### 2. Vertical-slice implementation & verification
 
-Read [tdd](../tdd/SKILL.md) and implement the agreed scope in small, tested vertical slices through public seams, running the relevant tests, type-check, and linter as you go. If an unclear failure or failed fix arises, let `debug` take over rather than guessing.
+Read [tdd](../tdd/SKILL.md) and implement the agreed scope in small vertical slices through public seams. Use red-green where a fitting seam exists; otherwise implement the slice, then add tests at the nearest public seam. Run the relevant tests, type-check, and linter as you go. If an unclear failure or failed fix arises, let `debug` take over rather than guessing.
 
 ### 3. Diff cleanup
 
@@ -31,6 +31,6 @@ Once tests pass, read the `## Code` section of [unslop](../unslop/SKILL.md) and 
 
 ### 4. Independent review & closure
 
-Do **not** load the review rules into this main session. Instead, dispatch a **read-only subagent with a fresh context window**, instructing it to read [code-review](../code-review/SKILL.md) and review the current working-tree changes (`git diff HEAD` plus any untracked files in full) against both Standards and the agreed plan/spec.
+Read [code-review](../code-review/SKILL.md) and run it from this main session over the current working-tree changes (`git diff HEAD` plus untracked files), with the agreed plan/spec as the Spec source. The diff is self-authored, so take its standard path: dispatch the Standards and Spec subagents directly from this session. Never hand the whole review to a single subagent; subagents may not be able to spawn their own.
 
-Fix every valid bug, broken caller, security/data-loss risk, or spec gap the reviewer reports (skip pure style taste), re-run the full relevant verification suite, and report concisely: what changed, exact verification commands/results, and any findings fixed or intentionally deferred.
+Fix every valid bug, broken caller, security/data-loss risk, or spec gap the reviewers report (skip pure style taste) and re-run the full relevant verification suite. If the fixes change a public interface, add files, or go beyond local edits, dispatch one more Standards subagent over the updated diff before closing. Report concisely: what changed, exact verification commands/results, and any findings fixed or intentionally deferred.
