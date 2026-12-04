@@ -26,7 +26,6 @@ npx skills add kearril/my-agent-kit --skill <skill-name>
 | Skill | 触发方式 | 说明 | 灵感来源 |
 | :--- | :--- | :--- | :--- |
 | [`how`](./skills/coding/how/SKILL.md) | 手动调用 | 派只读子代理探索代码库，输出架构心智模型或模块落位/分层建议 | `pstack` |
-| [`why`](./skills/coding/why/SKILL.md) | 手动调用 | 派只读子代理从 Git 历史、PR 与文档追溯设计动机与演进，拒绝凭代码脑补 | `pstack` |
 | [`grill-me`](./skills/coding/grill-me/SKILL.md) | 手动调用 | 基于决策树与前沿分轮的高压需求/方案访谈，逐题附推荐选项 | `mattpocock/skills` |
 | [`architect`](./skills/coding/architect/SKILL.md) | 手动 / 自动 | 深模块设计与最小复用阶梯、双骨架推演，含浅模块深化与并行多方案对比参考 | `pstack` + `mattpocock/skills` + `ponytail` |
 | [`tdd`](./skills/coding/tdd/SKILL.md) | 手动 / 自动 | 先定公共边界（Seam）再做红-绿垂直切片，含测试与 Mock 指南 | `mattpocock/skills` |
