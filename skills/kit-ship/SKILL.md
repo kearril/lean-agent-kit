@@ -1,20 +1,20 @@
 ---
-name: ship
+name: kit-ship
 description: 按已确认的 spec 在独立分支上实现、自检、独立审查并修复，最后交给用户验收。
 argument-hint: '可选：spec 路径'
 disable-model-invocation: true
 ---
 
-# Ship
+# kit-ship
 
 按 spec 交付。spec 规定做什么和怎样算做完；怎么做由你决定。
 
 ## 1. 开工
 
-- 读取 spec：用户给的路径，或 `docs-local/specs/` 下对应当前任务的那一个。没有 spec 就停下，建议用户先用 spec。
+- 读取 spec：用户给的路径，或 `docs-local/specs/` 下对应当前任务的那一个。没有 spec 就停下，建议用户先用 kit-spec。
 - 工作区有未提交的改动时，先问用户怎么处理。
 - 从当前分支创建 `<topic>` 分支，把当前分支名和当前提交作为「原分支」和「基线」写进 spec 末尾。spec 里已有基线、分支也已存在时，视为接着上次做：切到该分支，不改基线。
-- 读 [unslop](../unslop/SKILL.md) 的「写之前」一节。
+- 读 [kit-unslop](../kit-unslop/SKILL.md) 的「写之前」一节。
 
 ## 2. 实现
 
@@ -30,12 +30,12 @@ disable-model-invocation: true
 
 - 逐条运行验收标准并保留真实输出；`[manual]` 的条目留给用户。
 - 能自动化的验收标准落成测试。
-- 按 unslop 的「清理」一节清理自己的 diff。
+- 按 kit-unslop 的「清理」一节清理自己的 diff。
 - 提交。commit message 写明关键决策及原因。
 
 ## 4. 审查并修复
 
-按 [review](../review/SKILL.md) 进行审查。修复所有成立的问题，不成立的说明理由，修复后再提交。如果修复改动了接口或超出了局部范围，再审查一次；这一轮之后仍然存在的问题，交付时列给用户。
+按 [kit-review](../kit-review/SKILL.md) 进行审查。修复所有成立的问题，不成立的说明理由，修复后再提交。如果修复改动了接口或超出了局部范围，再审查一次；这一轮之后仍然存在的问题，交付时列给用户。
 
 ## 5. 交付
 

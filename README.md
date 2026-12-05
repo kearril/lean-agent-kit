@@ -15,27 +15,27 @@
 ## 工作流
 
 ```text
-spec ──► docs-local/specs/<topic>.md（目标 / 非目标 / 决策 / 验收标准）
+kit-spec ──► docs-local/specs/<topic>.md（目标 / 非目标 / 决策 / 验收标准）
   │
-ship ──► 开分支、记录基线 → 实现 → 自检并提交 → review → 修复 → 用户验收后合并、删除 spec
+kit-ship ──► 开分支、记录基线 → 实现 → 自检并提交 → kit-review → 修复 → 用户验收后合并、删除 spec
   │
-retro ─► 把观察到的失败沉淀为代码结构、检查、unslop 或 AGENTS.md
+kit-retro ─► 把观察到的失败沉淀为代码结构、检查、kit-unslop 或 AGENTS.md
 ```
 
 | Skill | 说明 |
 | :--- | :--- |
-| [`spec`](./skills/spec/SKILL.md) | 动手前定下目标、非目标、决策和可检查的验收标准；决策多且互相依赖时分轮追问 |
-| [`ship`](./skills/ship/SKILL.md) | 按 spec 在独立分支上实现、自检、独立审查并修复，交给用户验收 |
-| [`review`](./skills/review/SKILL.md) | 全新上下文的子代理双轴审查：验收轴逐条核对 spec，品味轴对照 unslop 和项目规范 |
-| [`unslop`](./skills/unslop/SKILL.md) | 代码品味的唯一来源：「写之前」的结构约束与「清理」规则；也可手动清理指定代码 |
-| [`retro`](./skills/retro/SKILL.md) | 回顾任务，把失败沉淀进环境、删除失效规则；也是编写 skill 的标准 |
+| [`kit-spec`](./skills/kit-spec/SKILL.md) | 动手前定下目标、非目标、决策和可检查的验收标准；决策多且互相依赖时分轮追问 |
+| [`kit-ship`](./skills/kit-ship/SKILL.md) | 按 spec 在独立分支上实现、自检、独立审查并修复，交给用户验收 |
+| [`kit-review`](./skills/kit-review/SKILL.md) | 全新上下文的子代理双轴审查：验收轴逐条核对 spec，品味轴对照 kit-unslop 和项目规范 |
+| [`kit-unslop`](./skills/kit-unslop/SKILL.md) | 代码品味的唯一来源：「写之前」的结构约束与「清理」规则；也可手动清理指定代码 |
+| [`kit-retro`](./skills/kit-retro/SKILL.md) | 回顾任务，把失败沉淀进环境、删除失效规则；也是编写 skill 的标准 |
 
-`spec`、`ship`、`review` 为手动调用（frontmatter 中的 `disable-model-invocation: true`，具体生效情况取决于客户端）；`unslop` 在写代码时、`retro` 在编写规则文件时由 agent 自动加载。
+`kit-spec`、`kit-ship`、`kit-review` 为手动调用（frontmatter 中的 `disable-model-invocation: true`，具体生效情况取决于客户端）；`kit-unslop` 在写代码时、`kit-retro` 在编写规则文件时由 agent 自动加载。
 
 ## 约定
 
 - spec 存放在项目的 `docs-local/specs/` 下，`docs-local/` 需加入 `.gitignore`。spec 在任务交付后删除，有价值的内容已经变成测试和 commit message。
-- 每个任务在独立分支上进行，基线记录在 spec 末尾，review 以它确定审查范围。
+- 每个任务在独立分支上进行，基线记录在 spec 末尾，kit-review 以它确定审查范围。
 
 ## 安装
 

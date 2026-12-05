@@ -1,11 +1,11 @@
 ---
-name: review
-description: 用全新上下文的子代理独立审查改动：验收轴逐条核对 spec，品味轴对照 unslop 和项目规范。
+name: kit-review
+description: 用全新上下文的子代理独立审查改动：验收轴逐条核对 spec，品味轴对照 kit-unslop 和项目规范。
 argument-hint: '可选：审查范围（提交、分支）或 spec 路径'
 disable-model-invocation: true
 ---
 
-# Review
+# kit-review
 
 由不参与编写的审查者判断改动是否完成、是否合格。只报告，不修改代码。
 
@@ -13,7 +13,7 @@ disable-model-invocation: true
 
 - **spec**：用户给的路径，或 `docs-local/specs/` 下对应当前任务的那一个；无法确定是哪个就问。没有 spec 时跳过验收轴，并在报告里注明。
 - **diff**：基线依次取用户给的提交或分支、spec 里的「基线」、当前分支与默认分支的 `git merge-base`，范围是 `git diff <基线>...HEAD`。都不适用时（例如就在默认分支上）才审查工作区，即 `git diff HEAD` 加上未跟踪文件（`git ls-files --others --exclude-standard`）。diff 为空时停下来问用户；工作区还有未提交的改动时，在报告里注明它们不在审查范围内。
-- **品味依据**：[unslop](../unslop/SKILL.md) 的「写之前」和「清理」两节，再加上项目自己的规范文件（`AGENTS.md`、`CLAUDE.md`、lint 配置等）。
+- **品味依据**：[kit-unslop](../kit-unslop/SKILL.md) 的「写之前」和「清理」两节，再加上项目自己的规范文件（`AGENTS.md`、`CLAUDE.md`、lint 配置等）。
 
 ## 2. 并行派出两个审查子代理
 
