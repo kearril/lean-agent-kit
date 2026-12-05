@@ -1,48 +1,52 @@
 # My Agent Kit
 
-个人通用 Agent Skills 聚合仓与外部项目导航。
+个人项目开发用的 Agent Skills，遵循开放的 [Agent Skills](https://agentskills.io/) 规范。只覆盖个人项目的开发流程，不面向其他领域。
 
-遵循开放的 [Agent Skills](https://agentskills.io/) 规范，本仓库仅收录轻量、自维护的常用技能；成体系或重依赖的外部工具与技能库直接通过下方导航索引，不再镜像搬运。
+## 设计原则
 
-## 安装与使用
+前沿模型已经掌握通用的工程方法，缺的是它看不到的信息，以及它自己纠正不了的偏差。所以这套 skill：
 
-使用 [`skills`](https://github.com/vercel-labs/skills) CLI 跨客户端安装（支持 Claude Code、Antigravity、Codex、OpenCode、OMP 等）：
+- **人管两头，模型管中间**：动手前把"做什么、怎样算做完"定下来，做完后由独立的审查者验收；怎么做交给模型。
+- **"做完"不由作者判断**：优先靠测试、类型、lint 等确定性检查，其次是全新上下文的审查子代理，最后是人。
+- **只写差值**：不写模型本来就会的方法论；能做成检查的不写成规则。
+- **规则因失败而加，因失效而删**：只有在真实会话里观察到问题才加规则，没用了就删。
 
-```bash
-# 查看仓库内全部可用 skills
-npx skills add kearril/my-agent-kit --list
+## 工作流
 
-# 交互式安装
-npx skills add kearril/my-agent-kit
-
-# 按名称安装单个 skill
-npx skills add kearril/my-agent-kit --skill <skill-name>
+```text
+spec ──► docs-local/specs/<topic>.md（目标 / 非目标 / 决策 / 验收标准）
+  │
+ship ──► 开分支、记录基线 → 实现 → 自检并提交 → review → 修复 → 用户验收后合并、删除 spec
+  │
+retro ─► 把观察到的失败沉淀为代码结构、检查、unslop 或 AGENTS.md
 ```
 
-## 内置 Skills
+| Skill | 说明 |
+| :--- | :--- |
+| [`spec`](./skills/spec/SKILL.md) | 动手前定下目标、非目标、决策和可检查的验收标准；决策多且互相依赖时分轮追问 |
+| [`ship`](./skills/ship/SKILL.md) | 按 spec 在独立分支上实现、自检、独立审查并修复，交给用户验收 |
+| [`review`](./skills/review/SKILL.md) | 全新上下文的子代理双轴审查：验收轴逐条核对 spec，品味轴对照 unslop 和项目规范 |
+| [`unslop`](./skills/unslop/SKILL.md) | 代码品味的唯一来源：「写之前」的结构约束与「清理」规则；也可手动清理指定代码 |
+| [`retro`](./skills/retro/SKILL.md) | 回顾任务，把失败沉淀进环境、删除失效规则；也是编写 skill 的标准 |
 
-### Coding ([`skills/coding/`](./skills/coding/))
+`spec`、`ship`、`review` 为手动调用（frontmatter 中的 `disable-model-invocation: true`，具体生效情况取决于客户端）；`unslop` 在写代码时、`retro` 在编写规则文件时由 agent 自动加载。
 
-| Skill | 触发方式 | 说明 | 灵感来源 |
-| :--- | :--- | :--- | :--- |
-| [`how`](./skills/coding/how/SKILL.md) | 手动调用 | 派只读子代理探索代码库，输出架构心智模型或模块落位/分层建议 | `pstack` |
-| [`grill-me`](./skills/coding/grill-me/SKILL.md) | 手动调用 | 基于决策树与前沿分轮的高压需求/方案访谈，逐题附推荐选项 | `mattpocock/skills` |
-| [`architect`](./skills/coding/architect/SKILL.md) | 手动调用 | 深模块设计、5 级复用阶梯、依赖分层与双骨架推演，含并行多方案对比参考 | `pstack` + `mattpocock/skills` + `ponytail` |
-| [`tdd`](./skills/coding/tdd/SKILL.md) | 手动调用 | 先定公共边界（Seam）再做红-绿垂直切片，含系统边界 Mock/Port 约束 | `mattpocock/skills` |
-| [`ship`](./skills/coding/ship/SKILL.md) | 手动调用 | 方案拍板后一键端到端编排器：按阶段加载 `architect`（按需）→ `tdd`（按需红绿）→ `unslop` → 主会话并行派规范 / Spec 只读子代理执行 `code-review` 至全绿 | 自研编排器 |
-| [`debug`](./skills/coding/debug/SKILL.md) | 手动 / 自动 | 五阶段根因诊断（红灯复现环、可证伪假设、自动化探针、质疑前提与回归测试） | `mattpocock/skills` + `pstack` |
-| [`code-review`](./skills/coding/code-review/SKILL.md) | 手动调用 | 双轴审查：规范 + 跨 diff 调用方与生产风险 vs Spec 对齐（支持小 diff 直审与并行盲审） | `mattpocock/skills` + `ponytail` |
-| [`unslop`](./skills/coding/unslop/SKILL.md) | 手动调用 | 清理代码冗余（复用优先、守住安全/校验红线）与中英文技术文案 AI 味 | `pstack` + `ponytail` |
+## 约定
 
-### General ([`skills/general/`](./skills/general/))
+- spec 存放在项目的 `docs-local/specs/` 下，`docs-local/` 需加入 `.gitignore`。spec 在任务交付后删除，有价值的内容已经变成测试和 commit message。
+- 每个任务在独立分支上进行，基线记录在 spec 末尾，review 以它确定审查范围。
 
-| Skill | 触发方式 | 说明 | 灵感来源 |
-| :--- | :--- | :--- | :--- |
-| [`explain`](./skills/general/explain/SKILL.md) | 手动调用 | 把复杂概念、公式、论文机制或权衡讲透；按需生成单文件离线 HTML 交互图解页 | `lijigang/ljg-skills` + `owainlewis/agent-skills` |
-| [`handoff`](./skills/general/handoff/SKILL.md) | 手动调用 | 核验实时状态后将当前会话决策与下一步打包存盘（系统临时目录、自动脱敏），并附跨端启动词 | `mattpocock/skills` + `CanyonRuss/skills` |
-| [`writing-for-agents`](./skills/general/writing-for-agents/SKILL.md) | 手动 / 自动 | 编写与精简 `SKILL.md`、`AGENTS.md`、`CLAUDE.md` 的元指南，含防过度约束、渐进式披露与跨端规范 | `mattpocock/skills` |
+## 安装
 
-> 注：表中「手动调用」通过 frontmatter 的 `disable-model-invocation: true` 实现，具体生效情况取决于客户端对该扩展字段的支持。
+使用 [`skills`](https://github.com/vercel-labs/skills) CLI 跨客户端安装（支持 Claude Code、Codex、OpenCode、OMP 等）：
+
+```bash
+# 查看全部 skills
+npx skills add kearril/my-agent-kit --list
+
+# 安装全部（skill 之间按相对路径互相引用，建议一起安装）
+npx skills add kearril/my-agent-kit
+```
 
 ## 外部项目导航
 
@@ -51,12 +55,6 @@ npx skills add kearril/my-agent-kit --skill <skill-name>
 ### Skills 套件
 
 - **[GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance)** — Chrome / Edge / Firefox / MDN 联合维护的现代 Web 平台最佳实践按需检索技能（覆盖 200+ HTML/CSS/Web API 指南与兼容降级策略）：`npx modern-web-guidance@latest install`
-- **[anthropics/skills](https://github.com/anthropics/skills)** — Anthropic 官方 Agent Skills 标杆仓（含 `docx`/`pdf`/`pptx`/`xlsx`、`frontend-design`、`doc-coauthoring`、`skill-creator` 等）：`npx skills add anthropics/skills`
-- **[mattpocock/skills](https://github.com/mattpocock/skills)** — Matt Pocock 的完整软件工程与效率技能流（含 Spec/Tickets/Implement 流水线）：`npx skills add mattpocock/skills`
-- **[obra/superpowers](https://github.com/obra/superpowers)** — 经典完整 Agent 开发方法论套件（头脑风暴、计划编写、系统化调试、Worktree 与多子代理协同）：`npx skills add obra/superpowers`
-- **[pstack (cursor/plugins)](https://github.com/cursor/plugins/tree/main/pstack)** — Lauren Tan (`@poteto`) 的硬核工程技能、剧本与原则合集（社区跨端移植版参考 [PickleBoxer/pstack](https://github.com/PickleBoxer/pstack)）
-- **[DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)** — 极致极简主义「懒资深开发」模式、安全质量审查与仓库审计套件（支持 Claude Code / Codex 插件及跨端规则）
-- **[lijigang/ljg-skills](https://github.com/lijigang/ljg-skills)** — 李继刚开源的中文深度思考、拆书、论文精读、概念解剖与知识铸卡技能集：`npx skills add lijigang/ljg-skills`
 
 ### CLI 与外部工具
 
