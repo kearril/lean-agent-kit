@@ -1,8 +1,7 @@
 ---
 name: kit-review
-description: 用全新上下文的子代理独立审查改动：验收轴逐条核对 spec，品味轴对照 kit-unslop 和项目规范。
+description: 用全新上下文的子代理独立审查改动：验收轴逐条核对 spec，品味轴对照 kit-unslop 和项目规范。完成一段改动准备交付前，或用户要求审查时使用。
 argument-hint: '可选：审查范围（提交、分支）或 spec 路径'
-disable-model-invocation: true
 ---
 
 # kit-review

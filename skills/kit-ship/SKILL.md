@@ -1,8 +1,7 @@
 ---
 name: kit-ship
-description: 按已确认的 spec 在独立分支上实现、自检、独立审查并修复，最后交给用户验收。
+description: 按已确认的 spec 在独立分支上实现、自检、独立审查并修复，最后交给用户验收。用户让你按某份 spec 开工或实现时使用。
 argument-hint: '可选：spec 路径'
-disable-model-invocation: true
 ---
 
 # kit-ship

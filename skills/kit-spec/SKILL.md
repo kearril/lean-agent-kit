@@ -1,8 +1,7 @@
 ---
 name: kit-spec
-description: 动手前定下目标、非目标、决策和可检查的验收标准，作为 kit-ship 和 kit-review 的执行依据。
+description: 动手前定下目标、非目标、决策和可检查的验收标准，作为 kit-ship 和 kit-review 的执行依据。用户要开始一个尚无 spec 的非小改动任务，或要求先写 spec 时使用。
 argument-hint: '要做或要改什么'
-disable-model-invocation: true
 ---
 
 # kit-spec
