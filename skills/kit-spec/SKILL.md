@@ -1,6 +1,6 @@
 ---
 name: kit-spec
-description: 动手前定下目标、非目标、决策和可检查的验收标准，作为 kit-ship 和 kit-review 的执行依据。用户要开始一个尚无 spec 的非小改动任务，或要求先写 spec 时使用。
+description: 动手前定下目标、非目标、决策和可检查的验收标准，作为 kit-ship 和 kit-review 的执行依据。仅在用户明确要求写 spec 或进入 spec 流程时使用。
 argument-hint: '要做或要改什么'
 ---
 
@@ -32,4 +32,4 @@ kit-ship 开工时会在文件末尾追加「原分支」和「基线」，写 s
 
 ## 3. 确认
 
-把 spec 给用户过目，重点是决策和验收标准，等用户确认或修改。确认后的文件就是契约。
+把 spec 给用户过目，重点是决策和验收标准，等用户确认或修改。确认后的文件就是契约；用户确认并要求开工时，按 [kit-ship](../kit-ship/SKILL.md) 执行。

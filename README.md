@@ -30,7 +30,7 @@ kit-retro ─► 把观察到的失败沉淀为代码结构、检查、kit-unslo
 | [`kit-unslop`](./skills/kit-unslop/SKILL.md) | 代码品味的唯一来源：「写之前」的结构约束与「清理」规则；也可手动清理指定代码 |
 | [`kit-retro`](./skills/kit-retro/SKILL.md) | 回顾任务，把失败沉淀进环境、删除失效规则；也是编写 skill 的标准 |
 
-五个 skill 都可以由 agent 按 `description` 写明的时机自动调用，也可以手动调用：`kit-spec` 在开工前写 spec，`kit-ship` 按 spec 开工，`kit-review` 在交付前审查，`kit-unslop` 在写代码时，`kit-retro` 在编写规则文件或复盘时。
+五个 skill 全部保持模型可发现（不设 `disable-model-invocation`），用自然语言即可触发，也兼容云端环境的跨 skill 调用。触发策略分两档：`kit-spec`、`kit-ship`、`kit-review` 为强流程，仅在用户明确要求进入 spec、跟随 spec 流程或要求双轴审查时触发；`kit-unslop`（写、改、清理代码时）和 `kit-retro`（编写规则文件或要求复盘时）按场景自动触发。
 
 ## 约定
 

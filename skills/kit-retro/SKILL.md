@@ -36,7 +36,7 @@ argument-hint: '可选：要回顾的任务或问题'
 ## 4. skill 的格式
 
 - `name` 与目录名一致，统一以 `kit-` 为前缀；`description` 一行写清用途，含 ASCII 冒号或引号时用引号包住。
-- 默认允许 agent 自动触发，`description` 写清用途和触发时机，让 agent 能在对应节点自己调用；只有误触发代价高、必须由用户决定何时运行的 skill 才加 `disable-model-invocation: true`。
+- 不加 `disable-model-invocation: true`，保持模型可发现，便于自然语言触发、跨 skill 引用并兼容对禁用项有硬限制的云端环境。通过 `description` 区分两类触发时机：强流程 skill 收紧为仅在用户明确要求或上游流程接力时使用，避免擅自介入；通用约束类 skill 按场景自动触发。
 - 引用其他 skill 时，用相对路径直接读它的 `SKILL.md`，例如 `../kit-review/SKILL.md`。
 - 用描述能力的说法（"派出只读子代理"），不写某个客户端特有的工具名。
 
