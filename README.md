@@ -1,41 +1,47 @@
-# My Agent Kit
+# Lean Agent Kit
 
-个人项目开发用的 Agent Skills，遵循开放的 [Agent Skills](https://agentskills.io/) 规范。只覆盖个人项目的开发流程，不面向其他领域。
+个人向、专为前沿强模型设计的 Agent Skills 与配套工具聚合，遵循开放的 [Agent Skills](https://agentskills.io/) 规范，聚焦个人项目的开发流程。
 
-## 设计原则
+## 设计前提
 
-前沿模型已经掌握通用的工程方法，缺的是它看不到的信息，以及它自己纠正不了的偏差。所以这套 skill：
+市面上的重型工作流、死板模板和事无巨细的规范，本质上是为弱模型准备的“笼子”——放在前沿强模型（Opus 及同等级）上，只会消耗上下文、限制模型发挥。
 
-- **人管两头，模型管中间**：动手前把"做什么、怎样算做完"定下来，做完后由独立的审查者验收；怎么做交给模型。
-- **"做完"不由作者判断**：优先靠测试、类型、lint 等确定性检查，其次是全新上下文的审查子代理，最后是人。
-- **只写差值**：不写模型本来就会的方法论；能做成检查的不写成规则。
-- **规则因失败而加，因失效而删**：只有在真实会话里观察到问题才加规则，没用了就删。
-- 由于只是一个薄层设计，需要搭配记忆系统使用，并且只适用于opus或者同等级的强模型。
+这套套件面向**只使用前沿强模型**的前提而设计，核心是**薄层契约**而非保姆式流程：
+
+- **人管两头，模型管中间**：动手前把“做什么、怎样算做完”定成契约，做完后由独立审查者验收；怎么做交给模型，以长期维护者的标准自行权衡。
+- **“做完”不由作者判断**：优先靠测试、类型、lint 等确定性检查，其次是全新上下文的独立审查子代理，最后是人。
+- **只写差值**：不教模型本来就会的工程方法论；能做成代码结构或确定性检查的，不写成规则。
+- **规则因失败而加，因失效而删**：只在真实会话暴露问题（或有明确触发场景的高风险隐患）时才沉淀，失效就删。
+- **薄层搭配记忆**：套件本身保持极薄，只管开发闭环；跨会话的个人背景与长期经验，默认搭配跨客户端通用记忆系统（如 [TacitMemory](https://github.com/kearril/tacit-memory)）补齐。
 
 ## 工作流
 
 ```text
 kit-spec ──► docs-local/specs/<topic>.md（目标 / 非目标 / 决策 / 验收标准）
   │
-kit-ship ──► 开分支、记录基线 → 实现 → 自检并提交 → kit-review → 修复 → 用户验收后合并、删除 spec
+kit-ship ──► 开分支、记基线 → 实现 → 自检提交 → kit-review → 修复 → 交付 → 验收后合并、删 spec、沉淀长期约束
   │
-kit-retro ─► 把观察到的失败沉淀为代码结构、检查或 AGENTS.md
+kit-retro ─► 把观察到的失败与潜在风险沉淀为代码结构、检查、规则文件或记忆
 ```
 
 | Skill | 说明 |
 | :--- | :--- |
-| [`kit-spec`](./skills/kit-spec/SKILL.md) | 动手前定下目标、非目标、决策和可检查的验收标准；决策多且互相依赖时分轮追问 |
-| [`kit-ship`](./skills/kit-ship/SKILL.md) | 按 spec 在独立分支上实现、自检、独立审查并修复，交给用户验收 |
-| [`kit-review`](./skills/kit-review/SKILL.md) | 全新上下文的子代理双轴审查：验收轴逐条核对 spec，品味轴对照 kit-unslop 和项目规范 |
-| [`kit-unslop`](./skills/kit-unslop/SKILL.md) | 通用代码品味：「写之前」的结构约束与「清理」规则；也可手动清理指定代码 |
-| [`kit-retro`](./skills/kit-retro/SKILL.md) | 回顾任务，把失败沉淀进环境、删除失效规则；也是编写 agent 规则文件的标准 |
+| [`kit-spec`](./skills/kit-spec/SKILL.md) | 动手前澄清决策，定下目标、非目标、决策与可检查的验收标准并落盘为 spec |
+| [`kit-ship`](./skills/kit-ship/SKILL.md) | 以长期维护者标准按 spec 在独立分支实现、自检、双轴审查并修复，交付验收后合并、清理并沉淀长期约束 |
+| [`kit-review`](./skills/kit-review/SKILL.md) | 全新上下文的独立子代理双轴审查：验收轴实跑核对 spec，品味轴结合 spec 背景只读审查代码质量与缺陷 |
+| [`kit-unslop`](./skills/kit-unslop/SKILL.md) | 通用代码品味与 diff 清理规则（动手前的结构约束与写完后的精简清理） |
+| [`kit-retro`](./skills/kit-retro/SKILL.md) | 任务复盘与 agent 规则文件写作标准；把观察到的失败沉淀进环境、删掉失效规则，有具体场景的高风险隐患单列「潜在风险」 |
 
-五个 skill 全部保持模型可发现（不设 `disable-model-invocation`），用自然语言即可触发，也兼容云端环境的跨 skill 调用。触发策略分两档：`kit-spec`、`kit-ship`、`kit-review` 为强流程，仅在用户明确要求进入 spec、跟随 spec 流程或要求双轴审查时触发；`kit-unslop`（写、改、清理代码时）和 `kit-retro`（编写规则文件或要求复盘时）按场景自动触发。
+五个 skill 全部保持模型可发现（不设 `disable-model-invocation`），兼容跨客户端与云端环境的跨 skill 调用。触发策略分两档：
+
+- **强流程三件套（严格触发）**：`kit-spec`、`kit-ship`、`kit-review` 仅在明确提及触发词（如 `spec`、`双轴审查`、skill 名称）或由上游流程接力时触发，并带负向护栏，避免普通讨论方案、日常开发或常规代码 review 误触发。
+- **通用双件套（宽松自动触发）**：`kit-unslop`（编写、修改、重构或清理代码前，以及提及去冗余/AI 味/slop 时）与 `kit-retro`（复盘任务、总结踩坑，或编写/精简 `AGENTS.md`、`CLAUDE.md` 等规则文件时）按场景自动触发。
 
 ## 约定
 
-- spec 存放在项目的 `docs-local/specs/` 下，`docs-local/` 需加入 `.gitignore`。spec 在任务交付后删除：验收标准已变成测试，目标、决策和非目标写进合并提交的 message。
-- 每个任务在独立分支上进行，基线记录在 spec 末尾，kit-review 以它确定审查范围。
+- spec 存放在项目的 `docs-local/specs/` 下，`docs-local/` 需加入 `.gitignore`。
+- 每个任务在独立分支上进行，原分支与基线记录在 spec 末尾，`kit-review` 据此确定审查范围。
+- spec 在用户验收后删除：验收标准已落成测试，目标、决策与非目标写进 `--no-ff` 合并提交的 message；超出本任务的长期约束会在交付时列出，经用户确认后沉淀进检查、项目文档或规则文件并单独提交。
 
 ## 安装
 
@@ -43,15 +49,15 @@ kit-retro ─► 把观察到的失败沉淀为代码结构、检查或 AGENTS.m
 
 ```bash
 # 查看全部 skills
-npx skills add kearril/my-agent-kit --list
+npx skills add kearril/lean-agent-kit --list
 
 # 安装全部（skill 之间按相对路径互相引用，建议一起安装）
-npx skills add kearril/my-agent-kit
+npx skills add kearril/lean-agent-kit
 ```
 
 ## 外部项目导航
 
-成体系、重维护或重依赖的外部技能集、CLI 与工具直接链接至原仓库：
+成体系、重维护或重依赖的外部技能集、CLI 与 MCP 直接链接至原仓库，只收录对强模型开发与执行真正有杠杆的工具：
 
 ### Skills 套件
 
@@ -61,17 +67,21 @@ npx skills add kearril/my-agent-kit
 
 #### 通用基石 CLI（低噪音、结构化、非交互，大幅提升 Agent 读写与处理效率）
 
-- **代码检索与重构**
+- **代码检索、分析与重构**
   - **[ripgrep (`rg`)](https://github.com/BurntSushi/ripgrep)** — 全文正则搜索事实标准，自动尊重 `.gitignore`、跳过二进制，极快且省上下文
   - **[fd](https://github.com/sharkdp/fd)** — `find` 的现代替代，默认遵循 `.gitignore`，按类型/后缀/深度定位文件
   - **[ast-grep (`sg`)](https://github.com/ast-grep/ast-grep)** — 基于 Tree-sitter 的跨语言 AST 级代码搜索与安全批量重构，不误伤注释与字符串
+  - **[sd](https://github.com/chmln/sd)** — `sed` 的现代替代，直觉正则与字面量批量替换，规避 GNU/BSD `sed` 跨平台差异坑
+  - **[tokei](https://github.com/XAMPPRocky/tokei)** — 毫秒级统计仓库语言分布与代码行数，快速摸底陌生项目体量
 - **结构化数据与配置**
   - **[jq](https://github.com/jqlang/jq)** — JSON 查询与转换事实标准，按字段精准抽取大型 API 响应与日志，大幅减少上下文浪费
   - **[yq](https://github.com/mikefarah/yq)** — YAML / TOML / XML / JSON 通吃的 `jq`（Mike Farah Go 版），适合读写各类配置文件与 frontmatter
   - **[DuckDB](https://github.com/duckdb/duckdb)** — 零依赖单文件嵌入式 SQL 引擎，直接对本地 CSV / Parquet / JSON / SQLite 做聚合分析
-- **协作与临时脚本运行**
+- **协作、调测与命令运行**
   - **[GitHub CLI (`gh`)](https://github.com/cli/cli)** — 非交互管理 PR、Issue、Release，并可直接拉取失败的 CI 日志（`gh run view --log-failed`）
+  - **[xh](https://github.com/ducaale/xh)** — 现代 HTTP CLI（Rust 版 HTTPie），比 `curl` 更直观地构造 JSON 请求、检视响应头与状态码，适合 Agent 调测接口
   - **[uv](https://github.com/astral-sh/uv)** — 极速 Python 包与脚本运行器，可用 `uv run --with ...` 零环境污染运行临时数据处理或绘图脚本
+  - **[just](https://github.com/casey/just)** — 跨平台现代命令运行器（无历史包袱的 `Makefile` 替代），通过 `justfile` 与 `just --list` 为多语言/复杂项目提供统一的构建与验收入口
 - **文档与多媒体处理**
   - **[pandoc](https://github.com/jgm/pandoc)** — 多格式文档双向转换瑞士军刀（Markdown / LaTeX / DOCX / PDF / HTML 互转）
   - **[Poppler](https://poppler.freedesktop.org/)** — 轻量 PDF 工具集（`pdftotext` 抽文本、`pdfinfo` 查元数据、`pdftoppm` 按页转图供多模态模型审阅公式与排版）
@@ -87,7 +97,7 @@ npx skills add kearril/my-agent-kit
 
 ### MCP 服务
 
-- _待补充_
+- **[Context7](https://github.com/upstash/context7)** — 按库名与具体版本精准拉取最新官方文档与代码示例的 MCP，减少网页搜索噪音与新版本 API 幻觉
 
 ## License
 
