@@ -34,7 +34,7 @@ kit-retro ─► 把观察到的失败沉淀为代码结构、检查或 AGENTS.m
 
 ## 约定
 
-- spec 存放在项目的 `docs-local/specs/` 下，`docs-local/` 需加入 `.gitignore`。spec 在任务交付后删除，有价值的内容已经变成测试和 commit message。
+- spec 存放在项目的 `docs-local/specs/` 下，`docs-local/` 需加入 `.gitignore`。spec 在任务交付后删除：验收标准已变成测试，目标、决策和非目标写进合并提交的 message。
 - 每个任务在独立分支上进行，基线记录在 spec 末尾，kit-review 以它确定审查范围。
 
 ## 安装
