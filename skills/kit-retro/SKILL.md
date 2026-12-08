@@ -1,6 +1,6 @@
 ---
 name: kit-retro
-description: 编写、修改或精简 AGENTS.md、CLAUDE.md 等给 agent 读的规则文件时，读它的写作标准；用户要求回顾或复盘一次任务、想避免同类错误再犯时，把观察到的失败沉淀进代码结构、检查或 AGENTS.md，并删掉失效的规则。
+description: 任务复盘与 agent 规则文件写作标准。在用户要求复盘任务、总结踩坑、防止同类错误再犯，或编写、修改、精简 AGENTS.md、CLAUDE.md 等 agent 规则文件时触发。
 argument-hint: '可选：要回顾的任务或问题'
 ---
 

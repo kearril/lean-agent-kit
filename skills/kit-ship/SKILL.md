@@ -1,6 +1,6 @@
 ---
 name: kit-ship
-description: 按已确认的 spec 在独立分支上实现、自检、独立审查并修复，最后交给用户验收。仅在跟随 spec 流程（刚确认完 spec 准备开工，或用户指定按某份已有 spec 实现、继续）时使用。
+description: 按已确认的 spec 在独立分支上实现、自检、独立审查并交付。仅在跟随 spec 流程（刚确认 spec 准备开工、按已有 spec 继续，或用户明确调用 kit-ship）时触发；没有 spec 的日常开发不要触发。
 argument-hint: '可选：spec 路径'
 ---
 

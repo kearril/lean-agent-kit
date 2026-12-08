@@ -1,6 +1,6 @@
 ---
 name: kit-spec
-description: 动手前定下目标、非目标、决策和可检查的验收标准，作为 kit-ship 和 kit-review 的执行依据。仅在用户明确要求写 spec 或进入 spec 流程时使用。
+description: 动手前定下目标、非目标、决策和可检查的验收标准并落盘为 spec。仅在用户明确提到 spec、kit-spec 或要求走 spec 流程时触发；普通讨论方案或规划时不要自行触发。
 argument-hint: '要做或要改什么'
 ---
 
