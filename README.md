@@ -19,7 +19,7 @@ kit-spec ──► docs-local/specs/<topic>.md（目标 / 非目标 / 决策 / �
   │
 kit-ship ──► 开分支、记录基线 → 实现 → 自检并提交 → kit-review → 修复 → 用户验收后合并、删除 spec
   │
-kit-retro ─► 把观察到的失败沉淀为代码结构、检查、kit-unslop 或 AGENTS.md
+kit-retro ─► 把观察到的失败沉淀为代码结构、检查或 AGENTS.md
 ```
 
 | Skill | 说明 |
@@ -27,8 +27,8 @@ kit-retro ─► 把观察到的失败沉淀为代码结构、检查、kit-unslo
 | [`kit-spec`](./skills/kit-spec/SKILL.md) | 动手前定下目标、非目标、决策和可检查的验收标准；决策多且互相依赖时分轮追问 |
 | [`kit-ship`](./skills/kit-ship/SKILL.md) | 按 spec 在独立分支上实现、自检、独立审查并修复，交给用户验收 |
 | [`kit-review`](./skills/kit-review/SKILL.md) | 全新上下文的子代理双轴审查：验收轴逐条核对 spec，品味轴对照 kit-unslop 和项目规范 |
-| [`kit-unslop`](./skills/kit-unslop/SKILL.md) | 代码品味的唯一来源：「写之前」的结构约束与「清理」规则；也可手动清理指定代码 |
-| [`kit-retro`](./skills/kit-retro/SKILL.md) | 回顾任务，把失败沉淀进环境、删除失效规则；也是编写 skill 的标准 |
+| [`kit-unslop`](./skills/kit-unslop/SKILL.md) | 通用代码品味：「写之前」的结构约束与「清理」规则；也可手动清理指定代码 |
+| [`kit-retro`](./skills/kit-retro/SKILL.md) | 回顾任务，把失败沉淀进环境、删除失效规则；也是编写 agent 规则文件的标准 |
 
 五个 skill 全部保持模型可发现（不设 `disable-model-invocation`），用自然语言即可触发，也兼容云端环境的跨 skill 调用。触发策略分两档：`kit-spec`、`kit-ship`、`kit-review` 为强流程，仅在用户明确要求进入 spec、跟随 spec 流程或要求双轴审查时触发；`kit-unslop`（写、改、清理代码时）和 `kit-retro`（编写规则文件或要求复盘时）按场景自动触发。
 
