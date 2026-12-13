@@ -18,7 +18,7 @@ argument-hint: '要做或要改什么'
 
 ## 2. 写 spec
 
-保存到 `docs-local/specs/<topic>.md`，一个任务一个文件。
+保存到 `docs-local/specs/<topic>.md`（首次使用时确认 `docs-local/` 已在 `.gitignore` 中），一个任务一个文件。
 
 - **目标**：改什么、为什么改，几句话说清楚。
 - **非目标**：这次不碰什么。
