@@ -22,19 +22,22 @@ kit-spec ──► docs-local/specs/<topic>.md（目标 / 非目标 / 决策 / �
 kit-ship ──► 开分支、记基线 → 实现 → 自检提交 → kit-review → 修复 → 交付 → 验收后合并、删 spec、沉淀长期约束
   │
 kit-retro ─► 把观察到的失败与潜在风险沉淀为代码结构、检查、规则文件或记忆
+
+kit-audit ─► 按需对全仓或指定目录做只读深度体检（逻辑、安全、负载、测试健康、可删冗余与 SIMPLIFIED 账本）
 ```
 
 | Skill | 说明 |
 | :--- | :--- |
 | [`kit-spec`](./skills/kit-spec/SKILL.md) | 动手前澄清决策，定下目标、非目标、决策与可检查的验收标准并落盘为 spec |
 | [`kit-ship`](./skills/kit-ship/SKILL.md) | 以长期维护者标准按 spec 在独立分支实现、自检、双轴审查并修复，交付验收后合并、清理并沉淀长期约束 |
-| [`kit-review`](./skills/kit-review/SKILL.md) | 全新上下文的独立子代理双轴审查：验收轴实跑核对 spec，品味轴结合 spec 背景只读审查代码质量与缺陷 |
-| [`kit-unslop`](./skills/kit-unslop/SKILL.md) | 通用代码品味与 diff 清理规则（动手前的结构约束与写完后的精简清理） |
+| [`kit-review`](./skills/kit-review/SKILL.md) | 全新上下文的独立子代理双轴审查：验收轴实跑核对 spec，品味轴结合 spec 背景与预期负载只读审查代码质量与缺陷 |
+| [`kit-audit`](./skills/kit-audit/SKILL.md) | 对全仓或指定目录做一次性只读深度质量与精简审计，覆盖逻辑、安全、负载、测试健康、可删冗余与 `SIMPLIFIED:` 账本 |
+| [`kit-unslop`](./skills/kit-unslop/SKILL.md) | 通用代码品味与 diff 清理规则（涵盖动手前的结构约束、`SIMPLIFIED:` 标记约定与写完后的精简清理） |
 | [`kit-retro`](./skills/kit-retro/SKILL.md) | 任务复盘与 agent 规则文件写作标准；把观察到的失败沉淀进环境、删掉失效规则，有具体场景的高风险隐患单列「潜在风险」 |
 
-五个 skill 全部保持模型可发现（不设 `disable-model-invocation`），兼容跨客户端与云端环境的跨 skill 调用。触发策略分两档：
+六个 skill 全部保持模型可发现（不设 `disable-model-invocation`），兼容跨客户端与云端环境的跨 skill 调用。触发策略分两档：
 
-- **强流程三件套（严格触发）**：`kit-spec`、`kit-ship`、`kit-review` 仅在明确提及触发词（如 `spec`、`双轴审查`、skill 名称）或由上游流程接力时触发，并带负向护栏，避免普通讨论方案、日常开发或常规代码 review 误触发。
+- **强流程四件套（严格触发）**：`kit-spec`、`kit-ship`、`kit-review`、`kit-audit` 仅在明确提及触发词（如 `spec`、`双轴审查`、`全仓审计`、skill 名称）或由上游流程接力时触发，并带负向护栏，避免普通讨论方案、日常开发或常规代码 review 误触发。
 - **通用双件套（宽松自动触发）**：`kit-unslop`（编写、修改、重构或清理代码前，以及提及去冗余/AI 味/slop 时）与 `kit-retro`（复盘任务、总结踩坑，或编写/精简 `AGENTS.md`、`CLAUDE.md` 等规则文件时）按场景自动触发。
 
 ## 约定
@@ -42,6 +45,7 @@ kit-retro ─► 把观察到的失败与潜在风险沉淀为代码结构、检
 - spec 存放在项目的 `docs-local/specs/` 下，`docs-local/` 需加入 `.gitignore`。
 - 每个任务在独立分支上进行，原分支与基线记录在 spec 末尾，`kit-review` 据此确定审查范围。
 - spec 在用户验收后直接删除，不搬运进 commit message：验收标准已落成测试，`--no-ff` 合并提交保持简洁；超出本任务、长期有效的约束或关键决策会在交付时列出，经用户确认后沉淀进检查、项目文档、规则文件或记忆。
+- 实现过程中有明确上限的局部刻意简化可用 `SIMPLIFIED: <上限或前提>；<触发升级条件>` 注释标记：`kit-review` 在未超预期负载时不误报，`kit-audit` 集中扫描其是否已触顶或缺少升级条件。
 
 ## 安装
 
