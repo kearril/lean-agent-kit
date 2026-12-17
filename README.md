@@ -61,7 +61,7 @@ npx skills add kearril/lean-agent-kit
 
 ## 外部项目导航
 
-成体系、重维护或重依赖的外部技能集、CLI 与 MCP 直接链接至原仓库，只收录对强模型开发与执行真正有杠杆的工具：
+成体系、重维护或重依赖的外部技能集、CLI 与 MCP 直接链接至原仓库，收录所有能给 Agent 扩充实操能力的工具：
 
 ### Skills 套件
 
@@ -69,7 +69,7 @@ npx skills add kearril/lean-agent-kit
 
 ### CLI 与外部工具
 
-#### 通用基石 CLI（低噪音、结构化、非交互，大幅提升 Agent 读写与处理效率）
+#### 通用能力 CLI（低噪音、结构化、非交互，大幅提升 Agent 读写与处理效率）
 
 - **代码检索、分析与重构**
   - **[ripgrep (`rg`)](https://github.com/BurntSushi/ripgrep)** — 全文正则搜索事实标准，自动尊重 `.gitignore`、跳过二进制，极快且省上下文
@@ -84,6 +84,7 @@ npx skills add kearril/lean-agent-kit
 - **协作、调测与命令运行**
   - **[GitHub CLI (`gh`)](https://github.com/cli/cli)** — 非交互管理 PR、Issue、Release，并可直接拉取失败的 CI 日志（`gh run view --log-failed`）
   - **[xh](https://github.com/ducaale/xh)** — 现代 HTTP CLI（Rust 版 HTTPie），比 `curl` 更直观地构造 JSON 请求、检视响应头与状态码，适合 Agent 调测接口
+  - **[delta](https://github.com/dandavison/delta)** — `git diff` / `blame` 的高亮增强 pager，让 Agent 与人读改动时更直观、更省上下文
   - **[uv](https://github.com/astral-sh/uv)** — 极速 Python 包与脚本运行器，可用 `uv run --with ...` 零环境污染运行临时数据处理或绘图脚本
   - **[just](https://github.com/casey/just)** — 跨平台现代命令运行器（无历史包袱的 `Makefile` 替代），通过 `justfile` 与 `just --list` 为多语言/复杂项目提供统一的构建与验收入口
 - **文档与多媒体处理**
@@ -93,7 +94,7 @@ npx skills add kearril/lean-agent-kit
   - **[ImageMagick](https://imagemagick.org/)** — 批量图片缩放、裁切、拼接与格式转换
   - **[yt-dlp](https://github.com/yt-dlp/yt-dlp)** — 在线视频、音频与字幕拉取，配合 Agent 做字幕总结与转录
 
-#### Agent 专用 CLI（以无障碍树 `ref` 与结构化输出替代重型 MCP）
+#### Agent 专用 CLI（浏览器/桌面自动化与结构化文件操作，减少对重型 MCP 的依赖）
 
 - **[agent-browser](https://github.com/vercel-labs/agent-browser)** — Vercel 出品的 Agent 浏览器自动化 CLI，通过无障碍树快照与元素 `ref` 操控网页，极省上下文
 - **[agent-desktop](https://github.com/vercel-labs/agent-desktop)** — Vercel 出品的跨平台桌面 GUI 自动化 CLI（macOS AX / Windows UIA / Linux AT-SPI），通过系统原生无障碍树操作桌面应用
@@ -101,7 +102,7 @@ npx skills add kearril/lean-agent-kit
 
 ### MCP 服务
 
-- **[Context7](https://github.com/upstash/context7)** — 按库名与具体版本精准拉取最新官方文档与代码示例的 MCP，减少网页搜索噪音与新版本 API 幻觉
+- **[Context7](https://github.com/upstash/context7)** — 按库名与具体版本精准拉取最新官方文档与代码示例的 MCP，适合需要版本精确 API 时按需查询，减少网页搜索噪音与新版本 API 幻觉
 
 ## License
 
